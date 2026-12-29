@@ -2,6 +2,8 @@
 
 A static single-page blog demo in HTML, CSS and vanilla JavaScript. It reads posts, comments and users from the public DummyJSON API. It is not a real community site: nothing is stored on a server of its own, and the contact form sends nothing.
 
+Live demo: https://post-hub-dynamic-website.vercel.app
+
 ## Highlights
 
 - **Hash views.** Home, Posts, Contact, post detail and a profile section are toggled in `script.js`. The URL hash selects the first view on load.
@@ -9,6 +11,7 @@ A static single-page blog demo in HTML, CSS and vanilla JavaScript. It reads pos
 - **Post detail and comments.** A title click loads `https://dummyjson.com/posts/{id}` and `https://dummyjson.com/comments/post/{id}`.
 - **User cache.** `fetchUser` stores DummyJSON users in `appData.users` and reuses them. Author clicks open a modal with profile fields from that user.
 - **Contact form is UI-only.** Submit is prevented, the form resets, and a success line shows for 5 seconds. No request is sent.
+- **Profile modal.** Escape and a click outside the modal close it. Interactive controls keep a minimum 44px touch target.
 
 ## Architecture
 
@@ -34,7 +37,7 @@ Then open `http://localhost:8000`. The page needs network access to `dummyjson.c
 
 ## Limits
 
-- Finished learning project (October 2025), not maintained, as stated in the previous README.
+- Finished learning project (October 2025), not maintained.
 - Demo data only. Posts, comments and user profiles come from DummyJSON.
 - `viewUserProfile` and the `#profile` section exist, but nothing in the UI calls `viewUserProfile`. Author clicks open the modal instead. `#profile-back-btn` has no click handler.
 - The contact success text says the message was sent. The script does not send it.
